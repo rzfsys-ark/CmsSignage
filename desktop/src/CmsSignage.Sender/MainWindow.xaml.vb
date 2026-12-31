@@ -474,11 +474,11 @@ Class MainWindow
         Dim lay = CurrentLayout()
         If lay Is Nothing Then Return
         lay.Name = txtLayoutName.Text
-        Dim idx = _selectedLayoutIndex
-        If idx >= 0 AndAlso idx < lstLayouts.Items.Count Then
-            lstLayouts.Items(idx) = (idx + 1).ToString() & ".  " & lay.Name
-        End If
         SaveDraft()
+    End Sub
+
+    Private Sub TxtLayoutName_LostFocus(sender As Object, e As RoutedEventArgs) Handles txtLayoutName.LostFocus
+        RefreshLayoutList(_selectedLayoutIndex)
     End Sub
 
     Private Sub TxtDuration_LostFocus(sender As Object, e As RoutedEventArgs) Handles txtDuration.LostFocus

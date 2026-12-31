@@ -7,6 +7,7 @@ Imports System.Windows.Controls
 Imports System.Windows.Media
 Imports System.Windows.Media.Imaging
 Imports System.Windows.Threading
+Imports CmsSignage.Core
 
 ' ============================================================
 '  SignageRenderer — a Canvas (default 1920x1080 design size)

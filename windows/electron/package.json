@@ -1,0 +1,19 @@
+{
+  "name": "cmssignage-windows",
+  "version": "1.0.0",
+  "description": "CmsSignage Windows wrapper (Electron)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.cmssignage.player",
+    "productName": "CmsSignage",
+    "win": { "target": "nsis" }
+  }
+}

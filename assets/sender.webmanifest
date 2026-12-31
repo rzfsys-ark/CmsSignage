@@ -1,0 +1,9 @@
+{
+  "name": "CmsSignage Sender",
+  "short_name": "CMS Sender",
+  "start_url": "../sender/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

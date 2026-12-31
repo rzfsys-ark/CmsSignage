@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CmsSignage Sender — CMS & Layout Builder</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="manifest" href="../assets/sender.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">📺</div>
+    <div>CmsSignage <small>Sender • CMS</small></div>
+  </div>
+
+  <div class="conn" title="Connect to the hub server by IP address">
+    <span class="dot" id="connDot"></span>
+    <input id="hubInput" type="text" placeholder="Hub IP — e.g. http://192.168.1.10:8080" spellcheck="false">
+    <button class="btn small" id="connectBtn">Connect</button>
+    <button class="btn small ghost" id="demoBtn" title="Use demo mode (same-device sync, no server)">Demo mode</button>
+    <span class="hint" id="connHint">Not connected</span>
+  </div>
+
+  <div class="top-actions">
+    <span class="status-pill" id="receiverPill">Receivers: 0</span>
+    <button class="btn" id="previewBtn">👁 Preview</button>
+    <button class="btn" id="saveBtn">Save</button>
+    <button class="btn success" id="publishBtn">🚀 Publish to Receiver</button>
+    <button class="btn ghost" id="helpBtn">?</button>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- LEFT: Layouts / Media / Templates -->
+  <aside class="panel">
+    <div class="tabs">
+      <button class="active" data-tab="layouts">Layouts</button>
+      <button data-tab="media">Media</button>
+      <button data-tab="templates">Templates</button>
+    </div>
+    <div class="panel-body">
+      <div id="tab-layouts">
+        <h3>Layouts <span style="float:right"><button class="btn small primary" id="newLayoutBtn">+ New</button></span></h3>
+        <div id="layoutList"></div>
+        <h3>Playlist</h3>
+        <p style="color:var(--muted);font-size:13px;line-height:1.6">All layouts are published as a playlist. Each layout plays for its duration, then the next one starts. Reorder by editing durations in the right panel.</p>
+        <div class="kv"><span>Layouts</span><b id="kvLayouts">0</b></div>
+        <div class="kv"><span>Media files</span><b id="kvMedia">0</b></div>
+        <div class="kv"><span>Last published</span><b id="kvPublished">—</b></div>
+      </div>
+
+      <div id="tab-media" style="display:none">
+        <h3>Upload content</h3>
+        <div class="dropzone" id="dropzone">
+          📁 <b>Click or drag &amp; drop</b><br>images, videos, audio<br>
+          <span style="font-size:12px">Stored on the hub (or locally in demo mode)</span>
+          <input type="file" id="fileInput" multiple accept="image/*,video/*,audio/*" style="display:none">
+        </div>
+        <div class="media-grid" id="mediaGrid"></div>
+        <p style="color:var(--muted);font-size:12px;line-height:1.6">Click a media item to assign it to the selected zone, or use “+ Image/Video” then pick it here.</p>
+      </div>
+
+      <div id="tab-templates" style="display:none">
+        <h3>Layout templates</h3>
+        <div id="templateList"></div>
+        <p style="color:var(--muted);font-size:12px;line-height:1.6">Applying a template replaces the zones of the current layout.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CENTER: Canvas builder -->
+  <main class="stage-wrap">
+    <div class="toolbar">
+      <label>Layout
+        <select id="layoutSelect"></select>
+      </label>
+      <span class="sep"></span>
+      <label><input type="checkbox" id="gridToggle" checked> Grid</label>
+      <label>Canvas
+        <select id="canvasSize">
+          <option value="1920x1080">1920×1080 (16:9)</option>
+          <option value="3840x2160">3840×2160 (4K)</option>
+          <option value="1080x1920">1080×1920 (Portrait)</option>
+          <option value="1280x720">1280×720</option>
+        </select>
+      </label>
+      <span class="sep"></span>
+      <button class="btn small" id="dupZoneBtn">⧉ Duplicate zone</button>
+      <button class="btn small danger" id="clearZonesBtn">Clear zones</button>
+      <span style="margin-left:auto;font-size:12px;color:var(--muted)" id="canvasHint">Drag zones to move • corner to resize</span>
+    </div>
+
+    <div class="canvas-scroll">
+      <div class="canvas show-grid" id="canvas">
+        <div class="empty-canvas" id="emptyCanvas">
+          <div><div style="font-size:34px">🎨</div><b>Empty layout</b><br>Add a widget below or apply a template.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="addbar" id="addBar">
+      <span style="font-size:12px;color:var(--muted);font-weight:700">ADD:</span>
+      <button class="btn" data-add="text">+ Text</button>
+      <button class="btn" data-add="image">+ Image</button>
+      <button class="btn" data-add="video">+ Video</button>
+      <button class="btn" data-add="clock">+ Clock</button>
+      <button class="btn" data-add="date">+ Date</button>
+      <button class="btn" data-add="ticker">+ Ticker</button>
+      <button class="btn" data-add="url">+ Web URL</button>
+      <button class="btn" data-add="shape">+ Shape</button>
+      <button class="btn" data-add="weather">+ Weather</button>
+    </div>
+  </main>
+
+  <!-- RIGHT: Properties -->
+  <aside class="panel right">
+    <div class="panel-body" id="propsBody"></div>
+  </aside>
+</div>
+
+<div id="toast"></div>
+
+<div class="modal-back" id="helpModal">
+  <div class="modal">
+    <h2>How to connect Sender → Receiver by IP</h2>
+    <p><b>1. Start the hub on the PC:</b></p>
+    <div class="code">cd server
+node server.js
+# → CmsSignage Hub listening on http://0.0.0.0:8080</div>
+    <p><b>2. Find the PC IP</b> (Windows: <i>ipconfig</i> → IPv4, e.g. <b>192.168.1.10</b>).</p>
+    <p><b>3. In this Sender app</b>, enter <b>http://192.168.1.10:8080</b> and press <b>Connect</b>. Build your layout, upload media, then press <b>🚀 Publish</b>.</p>
+    <p><b>4. On the Receiver</b> (Windows PC / Android TV / tablet), open <b>http://192.168.1.10:8080/receiver/</b>, enter the same hub IP, and the layout appears automatically — no login needed.</p>
+    <p><b>No server?</b> Use <b>Demo mode</b>: Sender and Receiver on the same device sync instantly via the browser.</p>
+    <div class="actions"><button class="btn primary" id="helpClose">Got it</button></div>
+  </div>
+</div>
+
+<div class="modal-back" id="previewModal">
+  <div class="modal" style="max-width:900px">
+    <h2 id="previewTitle">Preview</h2>
+    <div class="preview-frame" id="previewFrame" style="display:grid;place-items:center;color:var(--muted)">Loading preview…</div>
+    <p style="font-size:13px">Preview renders the current layout exactly as the Receiver will show it (scaled to fit).</p>
+    <div class="actions"><button class="btn primary" id="previewClose">Close</button></div>
+  </div>
+</div>
+
+<script src="../shared/cms-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

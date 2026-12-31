@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CmsSignage Receiver — Display Player</title>
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="manifest" href="../assets/receiver.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="stage"></div>
+
+<div id="welcome" style="display:none">
+  <div class="card">
+    <div style="font-size:40px">📺</div>
+    <h1>CmsSignage Receiver</h1>
+    <p>This display is waiting for content from the <b>Sender</b> app.<br>Connect it to the hub by IP address, then publish from Sender.</p>
+    <div>Pairing code for this display</div>
+    <div class="code-big" id="pairCode">----</div>
+    <div style="font-size:13px;color:#93a4c7">Device: <b id="devName">—</b> • ID: <span id="devId">—</span></div>
+    <input id="hubInput" type="text" placeholder="Hub IP — e.g. http://192.168.1.10:8080" spellcheck="false">
+    <div class="row">
+      <button class="btn primary" id="connectBtn">Connect to hub</button>
+      <button class="btn" id="demoBtn">Use demo content</button>
+      <button class="btn ghost" id="fsBtn">⛶ Fullscreen</button>
+    </div>
+    <p style="font-size:12px;color:#64748b">Tip: open <b>http://&lt;PC-IP&gt;:8080/sender/</b> on your phone/PC to build layouts. This screen updates automatically after Publish.</p>
+  </div>
+</div>
+
+<div id="controls">
+  <span class="pill"><span class="dot" id="connDot"></span><span id="connText">Demo mode</span></span>
+  <input id="hubInput2" type="text" placeholder="http://192.168.1.10:8080" spellcheck="false">
+  <button class="btn" id="connectBtn2">Connect</button>
+  <span class="pill" id="layoutPill">—</span>
+  <span class="spacer"></span>
+  <button class="btn" id="reloadBtn">↻ Reload</button>
+  <button class="btn" id="fsBtn2">⛶ Fullscreen</button>
+  <button class="btn ghost" id="hideBtn">Hide bar</button>
+</div>
+
+<div id="offlineBadge">⚠ Offline — showing last content</div>
+<div id="toast"></div>
+
+<script src="../shared/cms-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

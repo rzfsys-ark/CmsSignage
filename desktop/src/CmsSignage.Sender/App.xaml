@@ -1,10 +1,7 @@
-<!-- No x:Class on purpose: prevents the VB markup generator from emitting
-     an App partial class that declares IComponentConnector without providing
-     InitializeComponent in the same part (BC30149). Program.Main is the
-     entry point and merges Theme.xaml. This file's presence as the project
-     ApplicationDefinition is still required for VB MainWindow code generation. -->
-<Application xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Application x:Class="CmsSignage.Sender.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

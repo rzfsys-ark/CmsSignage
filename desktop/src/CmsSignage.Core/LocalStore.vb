@@ -14,17 +14,17 @@ Public Module LocalStore
 
     Public ReadOnly Property Folder As String
         Get
-            Dim path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "CmsSignage")
-            Directory.CreateDirectory(path)
-            Return path
+            Dim folderPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "CmsSignage")
+            Directory.CreateDirectory(folderPath)
+            Return folderPath
         End Get
     End Property
 
     Public ReadOnly Property MediaFolder As String
         Get
-            Dim path = Path.Combine(Folder, "media")
-            Directory.CreateDirectory(path)
-            Return path
+            Dim mediaPath = Path.Combine(Folder, "media")
+            Directory.CreateDirectory(mediaPath)
+            Return mediaPath
         End Get
     End Property
 
@@ -52,15 +52,15 @@ Public Module LocalStore
         End Get
     End Property
 
-    Private Sub WriteJson(path As String, value As Object)
-        Directory.CreateDirectory(Path.GetDirectoryName(path))
-        File.WriteAllText(path, JsonUtil.SerializeObject(value))
+    Private Sub WriteJson(filePath As String, value As Object)
+        Directory.CreateDirectory(Path.GetDirectoryName(filePath))
+        File.WriteAllText(filePath, JsonUtil.SerializeObject(value))
     End Sub
 
-    Private Function ReadJson(Of T)(path As String) As T
+    Private Function ReadJson(Of T)(filePath As String) As T
         Try
-            If File.Exists(path) Then
-                Return JsonUtil.Deserialize(Of T)(File.ReadAllText(path))
+            If File.Exists(filePath) Then
+                Return JsonUtil.Deserialize(Of T)(File.ReadAllText(filePath))
             End If
         Catch
             ' corrupt file -> treat as missing
@@ -202,10 +202,10 @@ Public Module LocalStore
         Return item
     End Function
 
-    Public Function ToDataUrl(path As String) As String
-        If String.IsNullOrEmpty(path) OrElse Not File.Exists(path) Then Return ""
-        Dim mime = MimeFromExtension(Path.GetExtension(path))
-        Dim bytes = File.ReadAllBytes(path)
+    Public Function ToDataUrl(filePath As String) As String
+        If String.IsNullOrEmpty(filePath) OrElse Not File.Exists(filePath) Then Return ""
+        Dim mime = MimeFromExtension(Path.GetExtension(filePath))
+        Dim bytes = File.ReadAllBytes(filePath)
         Return "data:" & mime & ";base64," & Convert.ToBase64String(bytes)
     End Function
 

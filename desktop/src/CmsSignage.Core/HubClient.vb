@@ -53,9 +53,9 @@ Public Class HubClient
         End If
     End Sub
 
-    Private Async Function GetStringAsync(path As String) As Task(Of String)
+    Private Async Function GetStringAsync(apiPath As String) As Task(Of String)
         EnsureBase()
-        Using response = Await _http.GetAsync(_baseUrl & path)
+        Using response = Await _http.GetAsync(_baseUrl & apiPath)
             Dim body = Await response.Content.ReadAsStringAsync()
             If Not response.IsSuccessStatusCode Then
                 Throw New HttpRequestException("Hub returned " & CInt(response.StatusCode) & ": " & body)
@@ -64,11 +64,11 @@ Public Class HubClient
         End Using
     End Function
 
-    Private Async Function PostJsonAsync(path As String, payload As Object) As Task(Of String)
+    Private Async Function PostJsonAsync(apiPath As String, payload As Object) As Task(Of String)
         EnsureBase()
         Dim json = JsonUtil.SerializeObject(payload)
         Using content As New StringContent(json, Encoding.UTF8, "application/json")
-            Using response = Await _http.PostAsync(_baseUrl & path, content)
+            Using response = Await _http.PostAsync(_baseUrl & apiPath, content)
                 Dim body = Await response.Content.ReadAsStringAsync()
                 If Not response.IsSuccessStatusCode Then
                     Throw New HttpRequestException("Hub returned " & CInt(response.StatusCode) & ": " & body)

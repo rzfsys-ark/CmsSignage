@@ -341,13 +341,13 @@ Public Class SignageRenderer
             Dim folder = Path.Combine(Path.GetTempPath(), "CmsSignage", "video")
             Directory.CreateDirectory(folder)
             Dim safeId = Regex.Replace(If(String.IsNullOrEmpty(media.Id), Guid.NewGuid().ToString("N"), media.Id), "[^A-Za-z0-9_-]", "")
-            Dim path = Path.Combine(folder, safeId & ext)
-            If File.Exists(path) Then
-                Dim existing As New FileInfo(path)
-                If existing.Length > 0 Then Return path
+            Dim tempPath = Path.Combine(folder, safeId & ext)
+            If File.Exists(tempPath) Then
+                Dim existing As New FileInfo(tempPath)
+                If existing.Length > 0 Then Return tempPath
             End If
-            File.WriteAllBytes(path, Convert.FromBase64String(dataUrl.Substring(comma + 1)))
-            Return path
+            File.WriteAllBytes(tempPath, Convert.FromBase64String(dataUrl.Substring(comma + 1)))
+            Return tempPath
         Catch
             Return ""
         End Try
@@ -438,12 +438,12 @@ Public Class SignageRenderer
         Return Colors.Black
     End Function
 
-    Public Shared Function TryParseColor(value As String, ByRef color As Color) As Boolean
-        color = Colors.Transparent
+    Public Shared Function TryParseColor(value As String, ByRef resultColor As Color) As Boolean
+        resultColor = Colors.Transparent
         If String.IsNullOrWhiteSpace(value) Then Return False
         Dim v = value.Trim()
         If String.Equals(v, "transparent", StringComparison.OrdinalIgnoreCase) Then
-            color = Colors.Transparent
+            resultColor = Colors.Transparent
             Return True
         End If
         If v.StartsWith("#") Then
@@ -451,21 +451,21 @@ Public Class SignageRenderer
                 Dim hex = v.Substring(1)
                 Select Case hex.Length
                     Case 3
-                        color = Color.FromRgb(HexByte(hex.Substring(0, 1) & hex.Substring(0, 1)),
+                        resultColor = Color.FromRgb(HexByte(hex.Substring(0, 1) & hex.Substring(0, 1)),
                                               HexByte(hex.Substring(1, 1) & hex.Substring(1, 1)),
                                               HexByte(hex.Substring(2, 1) & hex.Substring(2, 1)))
                         Return True
                     Case 4
-                        color = Color.FromArgb(HexByte(hex.Substring(0, 1) & hex.Substring(0, 1)),
+                        resultColor = Color.FromArgb(HexByte(hex.Substring(0, 1) & hex.Substring(0, 1)),
                                                HexByte(hex.Substring(1, 1) & hex.Substring(1, 1)),
                                                HexByte(hex.Substring(2, 1) & hex.Substring(2, 1)),
                                                HexByte(hex.Substring(3, 1) & hex.Substring(3, 1)))
                         Return True
                     Case 6
-                        color = Color.FromRgb(HexByte(hex.Substring(0, 2)), HexByte(hex.Substring(2, 2)), HexByte(hex.Substring(4, 2)))
+                        resultColor = Color.FromRgb(HexByte(hex.Substring(0, 2)), HexByte(hex.Substring(2, 2)), HexByte(hex.Substring(4, 2)))
                         Return True
                     Case 8
-                        color = Color.FromArgb(HexByte(hex.Substring(0, 2)), HexByte(hex.Substring(2, 2)), HexByte(hex.Substring(4, 2)), HexByte(hex.Substring(6, 2)))
+                        resultColor = Color.FromArgb(HexByte(hex.Substring(0, 2)), HexByte(hex.Substring(2, 2)), HexByte(hex.Substring(4, 2)), HexByte(hex.Substring(6, 2)))
                         Return True
                     Case Else
                         Return False
@@ -487,7 +487,7 @@ Public Class SignageRenderer
                         If alpha <= 1 Then alpha = alpha * 255
                         a = ClampByte(alpha)
                     End If
-                    color = Color.FromArgb(CByte(a), CByte(r), CByte(g), CByte(b))
+                    resultColor = Color.FromArgb(CByte(a), CByte(r), CByte(g), CByte(b))
                     Return True
                 End If
             Catch
@@ -498,7 +498,7 @@ Public Class SignageRenderer
         Try
             Dim converted = ColorConverter.ConvertFromString(v)
             If converted IsNot Nothing Then
-                color = CType(converted, Color)
+                resultColor = CType(converted, Color)
                 Return True
             End If
         Catch

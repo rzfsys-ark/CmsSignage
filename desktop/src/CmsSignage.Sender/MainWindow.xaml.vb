@@ -338,10 +338,10 @@ Class MainWindow
         Dim draftBundle As New Bundle()
         draftBundle.Layouts = _layouts
         draftBundle.Media = _media
-        Dim bundle = JsonUtil.DeepClone(Of Bundle)(draftBundle)
-        If bundle.Layouts Is Nothing Then bundle.Layouts = New List(Of Layout)()
-        If bundle.Media Is Nothing Then bundle.Media = New List(Of MediaItem)()
-        For Each m In bundle.Media
+        Dim clonedBundle = JsonUtil.DeepClone(Of Bundle)(draftBundle)
+        If clonedBundle.Layouts Is Nothing Then clonedBundle.Layouts = New List(Of Layout)()
+        If clonedBundle.Media Is Nothing Then clonedBundle.Media = New List(Of MediaItem)()
+        For Each m In clonedBundle.Media
             Try
                 If Not String.IsNullOrEmpty(m.LocalPath) AndAlso File.Exists(m.LocalPath) Then
                     m.DataUrl = LocalStore.ToDataUrl(m.LocalPath)
@@ -349,8 +349,8 @@ Class MainWindow
             Catch
             End Try
         Next
-        bundle.PublishedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
-        Return bundle
+        clonedBundle.PublishedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+        Return clonedBundle
     End Function
 
     Private Async Function RefreshReceiversAsync() As Task
@@ -764,12 +764,12 @@ Class MainWindow
     End Sub
 
     Private Sub ZoneBorder_MouseDown(sender As Object, e As MouseButtonEventArgs)
-        Dim border = TryCast(sender, Border)
-        If border Is Nothing Then Return
-        Dim zone = FindZone(CStr(border.Tag))
+        Dim zoneBorder = TryCast(sender, Border)
+        If zoneBorder Is Nothing Then Return
+        Dim zone = FindZone(CStr(zoneBorder.Tag))
         If zone Is Nothing Then Return
         SelectZone(zone.Id)
-        StartDrag(zone, border, "move")
+        StartDrag(zone, zoneBorder, "move")
         e.Handled = True
     End Sub
 
@@ -1007,9 +1007,9 @@ Class MainWindow
         border.Background = bgBrush
         border.Opacity = Math.Max(0.35, Math.Min(1, zone.Style.Opacity))
         border.CornerRadius = New CornerRadius(Math.Max(0, zone.Style.BorderRadius))
-        Dim grid = TryCast(border.Child, Grid)
-        If grid IsNot Nothing AndAlso grid.Children.Count > 0 Then
-            Dim label = TryCast(grid.Children(0), TextBlock)
+        Dim zoneGrid = TryCast(border.Child, Grid)
+        If zoneGrid IsNot Nothing AndAlso zoneGrid.Children.Count > 0 Then
+            Dim label = TryCast(zoneGrid.Children(0), TextBlock)
             If label IsNot Nothing Then
                 label.Text = ZoneLabel(zone)
                 label.FontSize = DesignerFontSize(zone)
@@ -1237,12 +1237,12 @@ Class MainWindow
         dlg.Multiselect = True
         If dlg.ShowDialog() = True Then
             Dim added = 0
-            For Each path In dlg.FileNames
+            For Each filePath In dlg.FileNames
                 Try
-                    _media.Add(LocalStore.ImportMediaFile(path))
+                    _media.Add(LocalStore.ImportMediaFile(filePath))
                     added += 1
                 Catch ex As Exception
-                    SetStatus("Could not import '" & Path.GetFileName(path) & "': " & ex.Message)
+                    SetStatus("Could not import '" & Path.GetFileName(filePath) & "': " & ex.Message)
                 End Try
             Next
             RefreshMediaList()

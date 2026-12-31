@@ -7,7 +7,6 @@ Imports System.Windows
 Imports System.Windows.Controls
 Imports System.Windows.Input
 Imports System.Windows.Media
-Imports System.Windows.Shapes
 Imports System.Windows.Threading
 Imports Microsoft.Win32
 Imports CmsSignage.Core
@@ -689,14 +688,14 @@ Partial Public Class MainWindow
     Private Sub DrawGridLines()
         Dim brush As New SolidColorBrush(Color.FromArgb(45, 120, 160, 220))
         For i = 1 To 9
-            Dim xLine As New Shapes.Line()
+            Dim xLine As New System.Windows.Shapes.Line()
             xLine.X1 = _canvasW * i / 10.0 : xLine.X2 = _canvasW * i / 10.0
             xLine.Y1 = 0 : xLine.Y2 = _canvasH
             xLine.Stroke = brush
             xLine.StrokeThickness = 1
             xLine.IsHitTestVisible = False
             _designCanvas.Children.Add(xLine)
-            Dim yLine As New Shapes.Line()
+            Dim yLine As New System.Windows.Shapes.Line()
             yLine.Y1 = _canvasH * i / 10.0 : yLine.Y2 = _canvasH * i / 10.0
             yLine.X1 = 0 : yLine.X2 = _canvasW
             yLine.Stroke = brush
@@ -847,13 +846,13 @@ Partial Public Class MainWindow
         Dim pos = Mouse.GetPosition(_designCanvas)
         Dim dxPct = (pos.X - _dragStart.X) / _canvasW * 100.0
         Dim dyPct = (pos.Y - _dragStart.Y) / _canvasH * 100.0
-        Dim snap = (Keyboard.Modifiers <> ModifierKeys.Alt)
+        Dim snapEnabled = (Keyboard.Modifiers <> ModifierKeys.Alt)
         If _dragMode = "resize" Then
-            _dragZone.W = Snap(ClampValue(_origW + dxPct, 3, 100 - _dragZone.X), snap)
-            _dragZone.H = Snap(ClampValue(_origH + dyPct, 3, 100 - _dragZone.Y), snap)
+            _dragZone.W = Snap(ClampValue(_origW + dxPct, 3, 100 - _dragZone.X), snapEnabled)
+            _dragZone.H = Snap(ClampValue(_origH + dyPct, 3, 100 - _dragZone.Y), snapEnabled)
         Else
-            _dragZone.X = Snap(ClampValue(_origX + dxPct, 0, Math.Max(0, 100 - _dragZone.W)), snap)
-            _dragZone.Y = Snap(ClampValue(_origY + dyPct, 0, Math.Max(0, 100 - _dragZone.H)), snap)
+            _dragZone.X = Snap(ClampValue(_origX + dxPct, 0, Math.Max(0, 100 - _dragZone.W)), snapEnabled)
+            _dragZone.Y = Snap(ClampValue(_origY + dyPct, 0, Math.Max(0, 100 - _dragZone.H)), snapEnabled)
         End If
         MoveZoneElement(_dragZone)
         _syncing = True
@@ -1203,21 +1202,21 @@ Partial Public Class MainWindow
 
     Private Sub FillSwatches(panel As WrapPanel, kind As String, palette As String())
         panel.Children.Clear()
-        For Each hex In palette
+        For Each colorHex In palette
             Dim btn As New Button()
             btn.Width = 24
             btn.Height = 24
             btn.Margin = New Thickness(2)
             btn.Padding = New Thickness(0)
-            btn.ToolTip = hex
-            btn.Tag = kind & "|" & hex
-            If hex = "transparent" Then
+            btn.ToolTip = colorHex
+            btn.Tag = kind & "|" & colorHex
+            If colorHex = "transparent" Then
                 btn.Background = New SolidColorBrush(Color.FromRgb(30, 41, 59))
                 btn.Content = "∅"
                 btn.Foreground = Brushes.White
                 btn.FontSize = 11
             Else
-                btn.Background = SignageRenderer.ParseBrush(hex)
+                btn.Background = SignageRenderer.ParseBrush(colorHex)
             End If
             AddHandler btn.Click, AddressOf SwatchClicked
             panel.Children.Add(btn)

@@ -1,0 +1,276 @@
+<Window x:Class="CmsSignage.Sender.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CmsSignage Sender — CMS"
+        Width="1440" Height="900" MinWidth="1080" MinHeight="680"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Top bar ===== -->
+        <Border Grid.Row="0" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource UiBorderBrush}" BorderThickness="0,0,0,1" Padding="14,9">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="36" Height="36" CornerRadius="10" Background="{StaticResource AccentGradient}">
+                        <TextBlock Text="CS" Foreground="White" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="CmsSignage" FontSize="16" FontWeight="Bold"/>
+                        <TextBlock Text="Sender — layout builder" Style="{StaticResource SmallMutedText}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Ellipse x:Name="connDot" Width="10" Height="10" Fill="#64748B" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox x:Name="txtHubIp" Width="270" VerticalAlignment="Center"
+                             ToolTip="Hub IP address, e.g. http://192.168.1.10:8080"/>
+                    <Button x:Name="btnConnect" Content="Connect" Margin="8,0,0,0"/>
+                    <TextBlock x:Name="txtConnStatus" Text="Not connected" Style="{StaticResource MutedText}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                </StackPanel>
+
+                <Button x:Name="btnPreview" Grid.Column="2" Content="👁  Preview" Margin="0,0,8,0"/>
+                <Button x:Name="btnPublish" Grid.Column="3" Content="🚀  Publish" Style="{StaticResource PrimaryButton}" Padding="20,8"/>
+            </Grid>
+        </Border>
+
+        <!-- ===== Main ===== -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="252"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="312"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ===== Left sidebar ===== -->
+            <Border Grid.Column="0" Background="{StaticResource Panel2Brush}" BorderBrush="{StaticResource UiBorderBrush}" BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Margin="10,10,10,4">
+                        <Button x:Name="btnNavLayouts" Content="▦   Layouts" Margin="2" Padding="10,8"/>
+                        <Button x:Name="btnNavMedia" Content="▣   Media" Margin="2" Padding="10,8"/>
+                        <Button x:Name="btnNavTemplates" Content="❏   Templates" Margin="2" Padding="10,8"/>
+                        <Button x:Name="btnNavReceivers" Content="▭   Receivers" Margin="2" Padding="10,8"/>
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="12,6,12,12">
+
+                            <StackPanel x:Name="pnlLayouts">
+                                <Label Content="LAYOUTS (playlist)"/>
+                                <ListBox x:Name="lstLayouts" Height="150"/>
+                                <UniformGrid Columns="3" Margin="0,8,0,0">
+                                    <Button x:Name="btnNewLayout" Content="＋ New" Margin="0,0,4,0"/>
+                                    <Button x:Name="btnDuplicateLayout" Content="Duplicate" Margin="2,0"/>
+                                    <Button x:Name="btnDeleteLayout" Content="Delete" Style="{StaticResource DangerButton}" Margin="4,0,0,0"/>
+                                </UniformGrid>
+
+                                <Label Content="ADD WIDGET" Margin="0,16,0,0"/>
+                                <UniformGrid Columns="2">
+                                    <Button x:Name="btnAddText" Content="T   Text" Margin="2"/>
+                                    <Button x:Name="btnAddImage" Content="▣   Image" Margin="2"/>
+                                    <Button x:Name="btnAddVideo" Content="▶   Video" Margin="2"/>
+                                    <Button x:Name="btnAddClock" Content="◷   Clock" Margin="2"/>
+                                    <Button x:Name="btnAddDate" Content="▦   Date" Margin="2"/>
+                                    <Button x:Name="btnAddTicker" Content="➤   Ticker" Margin="2"/>
+                                    <Button x:Name="btnAddUrl" Content="🌐   Web URL" Margin="2"/>
+                                    <Button x:Name="btnAddShape" Content="★   Shape" Margin="2"/>
+                                    <Button x:Name="btnAddWeather" Content="☀   Weather" Margin="2"/>
+                                </UniformGrid>
+                                <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,12,0,0"
+                                           Text="Tip: drag a zone to move it, drag its blue corner to resize. Click a zone to edit it in the right panel."/>
+                            </StackPanel>
+
+                            <StackPanel x:Name="pnlMedia" Visibility="Collapsed">
+                                <Label Content="MEDIA LIBRARY"/>
+                                <ListBox x:Name="lstMedia" Height="190"/>
+                                <Button x:Name="btnUploadMedia" Content="⬆   Upload image / video…" Style="{StaticResource PrimaryButton}" Margin="0,8,0,0"/>
+                                <Button x:Name="btnAssignMedia" Content="Assign to selected zone" Margin="0,6,0,0"/>
+                                <Button x:Name="btnDeleteMedia" Content="Delete media" Style="{StaticResource DangerButton}" Margin="0,6,0,0"/>
+                                <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,12,0,0"
+                                           Text="Double-click a media item to assign it: it fills the selected zone, or creates a new image / video zone."/>
+                            </StackPanel>
+
+                            <StackPanel x:Name="pnlTemplates" Visibility="Collapsed">
+                                <Label Content="TEMPLATES"/>
+                                <ListBox x:Name="lstTemplates" Height="230"/>
+                                <Button x:Name="btnApplyTemplate" Content="Apply template" Style="{StaticResource PrimaryButton}" Margin="0,8,0,0"/>
+                                <TextBlock Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,12,0,0"
+                                           Text="Applying a template replaces the zones of the current layout."/>
+                            </StackPanel>
+
+                            <StackPanel x:Name="pnlReceivers" Visibility="Collapsed">
+                                <Label Content="RECEIVERS ONLINE"/>
+                                <ListBox x:Name="lstReceivers" Height="200"/>
+                                <Button x:Name="btnRefreshReceivers" Content="Refresh" Margin="0,8,0,0"/>
+                                <TextBlock x:Name="txtReceiversInfo" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,12,0,0"
+                                           Text="Connect to the hub by IP, then open the Receiver app on each display. Online receivers appear here automatically."/>
+                            </StackPanel>
+
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- ===== Center canvas ===== -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource UiBorderBrush}" BorderThickness="0,0,0,1" Padding="10,8">
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Layout" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox x:Name="txtLayoutName" Width="180" VerticalAlignment="Center"/>
+                        <Label Content="Seconds:" VerticalAlignment="Center" Margin="12,0,6,0"/>
+                        <TextBox x:Name="txtDuration" Width="56" VerticalAlignment="Center"/>
+                        <Label Content="Canvas:" VerticalAlignment="Center" Margin="12,0,6,0"/>
+                        <ComboBox x:Name="cmbCanvas" Width="160" VerticalAlignment="Center">
+                            <ComboBoxItem Content="1920 × 1080 (16:9)" Tag="1920x1080" IsSelected="True"/>
+                            <ComboBoxItem Content="3840 × 2160 (4K)" Tag="3840x2160"/>
+                            <ComboBoxItem Content="1080 × 1920 (Portrait)" Tag="1080x1920"/>
+                        </ComboBox>
+                        <Label Content="Background:" VerticalAlignment="Center" Margin="12,0,6,0"/>
+                        <TextBox x:Name="txtLayoutBg" Width="108" VerticalAlignment="Center"/>
+                        <WrapPanel x:Name="pnlLayoutBgSwatches" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="1" Background="#070C16">
+                    <Viewbox x:Name="designerViewbox" Stretch="Uniform" Margin="20">
+                        <Viewbox.Effect>
+                            <DropShadowEffect Color="Black" BlurRadius="22" ShadowDepth="4" Opacity="0.55"/>
+                        </Viewbox.Effect>
+                        <Rectangle Width="1920" Height="1080" Fill="#0F172A"/>
+                    </Viewbox>
+                </Border>
+            </Grid>
+
+            <!-- ===== Right properties ===== -->
+            <Border Grid.Column="2" Background="{StaticResource Panel2Brush}" BorderBrush="{StaticResource UiBorderBrush}" BorderThickness="1,0,0,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="14,12,14,16">
+                        <TextBlock Text="PROPERTIES" FontSize="13" FontWeight="Bold"/>
+                        <TextBlock x:Name="lblSelectedZone" Text="No zone selected" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        <TextBlock x:Name="lblZoneType" Text="Click a zone on the canvas, or add a widget." Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+
+                        <Label Content="Text / URL / ticker content" Margin="0,14,0,0"/>
+                        <TextBox x:Name="txtZoneContent" Height="64" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+
+                        <Label Content="Assigned media (image / video)" Margin="0,10,0,0"/>
+                        <ComboBox x:Name="cmbMedia"/>
+
+                        <StackPanel Margin="0,12,0,0">
+                            <DockPanel>
+                                <TextBlock x:Name="lblXVal" HorizontalAlignment="Right" Style="{StaticResource MutedText}" DockPanel.Dock="Right"/>
+                                <Label Content="Position X (%)"/>
+                            </DockPanel>
+                            <Slider x:Name="sldX" Minimum="0" Maximum="95"/>
+                            <DockPanel Margin="0,6,0,0">
+                                <TextBlock x:Name="lblYVal" HorizontalAlignment="Right" Style="{StaticResource MutedText}" DockPanel.Dock="Right"/>
+                                <Label Content="Position Y (%)"/>
+                            </DockPanel>
+                            <Slider x:Name="sldY" Minimum="0" Maximum="95"/>
+                            <DockPanel Margin="0,6,0,0">
+                                <TextBlock x:Name="lblWVal" HorizontalAlignment="Right" Style="{StaticResource MutedText}" DockPanel.Dock="Right"/>
+                                <Label Content="Width (%)"/>
+                            </DockPanel>
+                            <Slider x:Name="sldW" Minimum="3" Maximum="100"/>
+                            <DockPanel Margin="0,6,0,0">
+                                <TextBlock x:Name="lblHVal" HorizontalAlignment="Right" Style="{StaticResource MutedText}" DockPanel.Dock="Right"/>
+                                <Label Content="Height (%)"/>
+                            </DockPanel>
+                            <Slider x:Name="sldH" Minimum="3" Maximum="100"/>
+                        </StackPanel>
+
+                        <DockPanel Margin="0,12,0,0">
+                            <TextBlock x:Name="lblFontVal" HorizontalAlignment="Right" Style="{StaticResource MutedText}" DockPanel.Dock="Right"/>
+                            <Label Content="Font size"/>
+                        </DockPanel>
+                        <Slider x:Name="sldFont" Minimum="8" Maximum="180"/>
+
+                        <Label Content="Text color" Margin="0,10,0,0"/>
+                        <TextBox x:Name="txtTextColor"/>
+                        <WrapPanel x:Name="pnlTextSwatches" Margin="0,6,0,0"/>
+
+                        <Label Content="Zone background" Margin="0,10,0,0"/>
+                        <TextBox x:Name="txtBgColor"/>
+                        <WrapPanel x:Name="pnlBgSwatches" Margin="0,6,0,0"/>
+
+                        <Label Content="Text align" Margin="0,10,0,0"/>
+                        <ComboBox x:Name="cmbAlign">
+                            <ComboBoxItem Content="Left"/>
+                            <ComboBoxItem Content="Center"/>
+                            <ComboBoxItem Content="Right"/>
+                        </ComboBox>
+
+                        <Label Content="Font weight" Margin="0,10,0,0"/>
+                        <ComboBox x:Name="cmbWeight">
+                            <ComboBoxItem Content="Normal"/>
+                            <ComboBoxItem Content="Medium"/>
+                            <ComboBoxItem Content="SemiBold"/>
+                            <ComboBoxItem Content="Bold"/>
+                            <ComboBoxItem Content="ExtraBold"/>
+                        </ComboBox>
+
+                        <Label Content="Media fit" Margin="0,10,0,0"/>
+                        <ComboBox x:Name="cmbFit">
+                            <ComboBoxItem Content="Cover"/>
+                            <ComboBoxItem Content="Contain"/>
+                            <ComboBoxItem Content="Fill"/>
+                        </ComboBox>
+
+                        <DockPanel Margin="0,12,0,0">
+                            <TextBlock x:Name="lblOpacityVal" HorizontalAlignment="Right" Style="{StaticResource MutedText}" DockPanel.Dock="Right"/>
+                            <Label Content="Opacity"/>
+                        </DockPanel>
+                        <Slider x:Name="sldOpacity" Minimum="0.15" Maximum="1" TickFrequency="0.05" IsSnapToTickEnabled="True"/>
+
+                        <DockPanel Margin="0,8,0,0">
+                            <TextBlock x:Name="lblRadiusVal" HorizontalAlignment="Right" Style="{StaticResource MutedText}" DockPanel.Dock="Right"/>
+                            <Label Content="Corner radius"/>
+                        </DockPanel>
+                        <Slider x:Name="sldRadius" Minimum="0" Maximum="80"/>
+
+                        <UniformGrid Columns="2" Margin="0,16,0,0">
+                            <Button x:Name="btnDuplicateZone" Content="Duplicate" Margin="0,0,4,0"/>
+                            <Button x:Name="btnDeleteZone" Content="Delete zone" Style="{StaticResource DangerButton}" Margin="4,0,0,0"/>
+                        </UniformGrid>
+                        <UniformGrid Columns="2" Margin="0,8,0,0">
+                            <Button x:Name="btnBringFront" Content="Bring forward" Margin="0,0,4,0"/>
+                            <Button x:Name="btnSendBack" Content="Send backward" Margin="4,0,0,0"/>
+                        </UniformGrid>
+
+                        <TextBlock Style="{StaticResource SmallMutedText}" TextWrapping="Wrap" Margin="0,14,0,0"
+                                   Text="Colors accept hex like #0EA5E9, rgba(...), or the word transparent."/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- ===== Status bar ===== -->
+        <Border Grid.Row="2" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource UiBorderBrush}" BorderThickness="0,1,0,0" Padding="12,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="txtStatus" Grid.Column="0" Style="{StaticResource MutedText}"/>
+                <TextBlock x:Name="txtLastPublished" Grid.Column="1" Style="{StaticResource SmallMutedText}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

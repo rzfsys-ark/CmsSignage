@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>CmsSignage.Rendering</RootNamespace>
+    <AssemblyName>CmsSignage.Rendering</AssemblyName>
+    <OptionStrict>Off</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <Deterministic>true</Deterministic>
+    <Description>WPF renderer that draws a CmsSignage layout exactly as the display shows it</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CmsSignage.Core\CmsSignage.Core.vbproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>CmsSignage.Receiver</RootNamespace>
+    <AssemblyName>CmsSignage.Receiver</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <OptionStrict>Off</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <Deterministic>true</Deterministic>
+    <Description>CmsSignage Receiver - Windows desktop fullscreen display player (connect by IP)</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CmsSignage.Core\CmsSignage.Core.vbproj" />
+    <ProjectReference Include="..\CmsSignage.Rendering\CmsSignage.Rendering.vbproj" />
+  </ItemGroup>
+
+</Project>

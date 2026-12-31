@@ -8,7 +8,7 @@ Digital signage CMS with two apps connected **by IP address** over the LAN:
 | **Receiver** (Player) | Fullscreen display — shows the published layout, auto-plays playlist | `http://<PC-IP>:8080/receiver/` |
 | **Hub** (server) | Zero-dependency Node server: serves both apps + relays content by IP (SSE live push) | `http://<PC-IP>:8080/` |
 
-Compatible with **Windows** (browser / PWA / Electron kiosk) and **Android** (browser / PWA / native WebView APK).
+On **Windows** the primary apps are now native **VB.NET desktop apps** (WPF, modern UI) — see [`desktop/`](desktop/README.md). The web apps remain for **Android** (browser / PWA / native WebView APK) and any browser; all versions connect by IP to the same hub and share the same layout format.
 
 ---
 
@@ -69,9 +69,15 @@ node server.js
 - Pairing code + device ID on the welcome screen; auto-hiding control bar (hub IP, reload, fullscreen).
 - Offline cache: keeps showing last content if the hub disconnects.
 
-## Windows
+## Windows — VB.NET desktop apps (recommended)
 
-See [`windows/README.md`](windows/README.md): browser, PWA install, or Electron kiosk app (`windows/electron/`, `npm start` / `npm run dist`).
+Native **VB.NET + WPF** Sender and Receiver with a modern dark UI:
+open [`desktop/CmsSignage.sln`](desktop/README.md) in Visual Studio 2022 and press **F5**,
+or run `desktop\build-windows.bat` to produce standalone `CmsSignage.Sender.exe` /
+`CmsSignage.Receiver.exe` files (single-file, include the .NET runtime).
+Full build/run/use guide: [`desktop/README.md`](desktop/README.md).
+
+Alternatives (browser / PWA / Electron kiosk wrapper) are in [`windows/README.md`](windows/README.md).
 
 ## Android
 
@@ -97,7 +103,8 @@ See [`android/README.md`](android/README.md): browser/PWA, or native WebView APK
 ├── receiver/             # Player app (fullscreen display)
 ├── shared/cms-core.js    # Shared data model, hub client, demo sync
 ├── server/server.js      # Hub (zero deps, Node built-ins)
-├── windows/electron/     # Windows kiosk wrapper
+├── desktop/              # VB.NET WPF desktop apps (Sender + Receiver) + shared Core/Rendering
+├── windows/electron/     # Windows kiosk wrapper (alternative)
 ├── android/              # Android WebView player
 └── assets/               # Icon + PWA manifests
 ```

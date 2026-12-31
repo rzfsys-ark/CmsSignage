@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>CmsSignage.Core</RootNamespace>
+    <AssemblyName>CmsSignage.Core</AssemblyName>
+    <OptionStrict>Off</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <Deterministic>true</Deterministic>
+    <Description>CmsSignage shared models, hub IP client and local storage (VB.NET)</Description>
+  </PropertyGroup>
+
+</Project>

@@ -8,6 +8,7 @@ Imports System.Windows.Markup
 ' (BC30149). Supply it explicitly here.
 Partial Public Class App
     Inherits Application
+    Implements IComponentConnector
 
     Public Sub InitializeComponent() Implements IComponentConnector.InitializeComponent
         Me.LoadComponent(Me, New Uri("/CmsSignage.Receiver;component/App.xaml", UriKind.Relative))

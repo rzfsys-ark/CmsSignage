@@ -1,5 +1,5 @@
 Imports System.Windows
 
-Class App
+Partial Public Class App
     Inherits Application
 End Class

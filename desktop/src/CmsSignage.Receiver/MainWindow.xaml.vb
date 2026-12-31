@@ -12,7 +12,8 @@ Imports System.Windows.Threading
 Imports CmsSignage.Core
 Imports CmsSignage.Rendering
 
-Class MainWindow
+Partial Public Class MainWindow
+    Inherits Window
 
     Private Const ES_CONTINUOUS As UInteger = 2147483648UI
     Private Const ES_DISPLAY_REQUIRED As UInteger = 2UI
@@ -47,7 +48,24 @@ Class MainWindow
         End Try
     End Sub
 
+    Private Sub WireEvents()
+        AddHandler Me.MouseMove, AddressOf Window_MouseMove
+        AddHandler Me.PreviewKeyDown, AddressOf Window_PreviewKeyDown
+        AddHandler btnConnectWelcome.Click, AddressOf BtnConnectWelcome_Click
+        AddHandler btnConnectTop.Click, AddressOf BtnConnectTop_Click
+        AddHandler txtHubWelcome.KeyDown, AddressOf TxtHub_KeyDown
+        AddHandler txtHubTop.KeyDown, AddressOf TxtHub_KeyDown
+        AddHandler btnDemoWelcome.Click, AddressOf BtnDemoWelcome_Click
+        AddHandler btnFullscreenWelcome.Click, AddressOf BtnFullscreenWelcome_Click
+        AddHandler btnFullscreenTop.Click, AddressOf BtnFullscreenTop_Click
+        AddHandler btnSaveDeviceName.Click, AddressOf BtnSaveDeviceName_Click
+        AddHandler btnReload.Click, AddressOf BtnReload_Click
+        AddHandler btnExitApp.Click, AddressOf BtnExitApp_Click
+        AddHandler Me.Closing, AddressOf MainWindow_Closing
+    End Sub
+
     Private Sub Setup()
+        WireEvents()
         _settings = LocalStore.EnsureSettings()
         _cts = New CancellationTokenSource()
 
@@ -340,7 +358,7 @@ Class MainWindow
         End If
     End Sub
 
-    Private Sub Window_MouseMove(sender As Object, e As MouseEventArgs) Handles Me.MouseMove
+    Private Sub Window_MouseMove(sender As Object, e As MouseEventArgs)
         PokeControls()
     End Sub
 
@@ -348,7 +366,7 @@ Class MainWindow
         PokeControls()
     End Sub
 
-    Private Sub Window_PreviewKeyDown(sender As Object, e As KeyEventArgs) Handles Me.PreviewKeyDown
+    Private Sub Window_PreviewKeyDown(sender As Object, e As KeyEventArgs)
         If e.Key = Key.Escape Then
             If _isFullscreen Then ExitFullscreen() Else PokeControls()
             e.Handled = True
@@ -405,22 +423,22 @@ Class MainWindow
 
     ' ---------------- Buttons ----------------
 
-    Private Async Sub BtnConnectWelcome_Click(sender As Object, e As RoutedEventArgs) Handles btnConnectWelcome.Click
+    Private Async Sub BtnConnectWelcome_Click(sender As Object, e As RoutedEventArgs)
         Await ConnectHubAsync(txtHubWelcome.Text)
     End Sub
 
-    Private Async Sub BtnConnectTop_Click(sender As Object, e As RoutedEventArgs) Handles btnConnectTop.Click
+    Private Async Sub BtnConnectTop_Click(sender As Object, e As RoutedEventArgs)
         Await ConnectHubAsync(txtHubTop.Text)
     End Sub
 
-    Private Async Sub TxtHub_KeyDown(sender As Object, e As KeyEventArgs) Handles txtHubWelcome.KeyDown, txtHubTop.KeyDown
+    Private Async Sub TxtHub_KeyDown(sender As Object, e As KeyEventArgs)
         If e.Key = Key.Enter Then
             Dim box = TryCast(sender, TextBox)
             Await ConnectHubAsync(If(box Is Nothing, "", box.Text))
         End If
     End Sub
 
-    Private Sub BtnDemoWelcome_Click(sender As Object, e As RoutedEventArgs) Handles btnDemoWelcome.Click
+    Private Sub BtnDemoWelcome_Click(sender As Object, e As RoutedEventArgs)
         _settings.HubUrl = ""
         LocalStore.SaveSettings(_settings)
         txtHubWelcome.Text = ""
@@ -430,15 +448,15 @@ Class MainWindow
         ApplyBundle(Templates.DemoBundle(), "demo content", True)
     End Sub
 
-    Private Sub BtnFullscreenWelcome_Click(sender As Object, e As RoutedEventArgs) Handles btnFullscreenWelcome.Click
+    Private Sub BtnFullscreenWelcome_Click(sender As Object, e As RoutedEventArgs)
         If Not _isFullscreen Then EnterFullscreen()
     End Sub
 
-    Private Sub BtnFullscreenTop_Click(sender As Object, e As RoutedEventArgs) Handles btnFullscreenTop.Click
+    Private Sub BtnFullscreenTop_Click(sender As Object, e As RoutedEventArgs)
         ToggleFullscreen()
     End Sub
 
-    Private Sub BtnSaveDeviceName_Click(sender As Object, e As RoutedEventArgs) Handles btnSaveDeviceName.Click
+    Private Sub BtnSaveDeviceName_Click(sender As Object, e As RoutedEventArgs)
         Dim name = txtDeviceName.Text.Trim()
         If name = "" Then name = Environment.MachineName & " Display"
         _settings.DeviceName = name
@@ -448,7 +466,7 @@ Class MainWindow
         Toast("Display name saved: " & name, False)
     End Sub
 
-    Private Async Sub BtnReload_Click(sender As Object, e As RoutedEventArgs) Handles btnReload.Click
+    Private Async Sub BtnReload_Click(sender As Object, e As RoutedEventArgs)
         Await ReloadCurrentAsync()
     End Sub
 
@@ -483,11 +501,11 @@ Class MainWindow
         End If
     End Function
 
-    Private Sub BtnExitApp_Click(sender As Object, e As RoutedEventArgs) Handles btnExitApp.Click
+    Private Sub BtnExitApp_Click(sender As Object, e As RoutedEventArgs)
         Me.Close()
     End Sub
 
-    Private Sub MainWindow_Closing(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles Me.Closing
+    Private Sub MainWindow_Closing(sender As Object, e As System.ComponentModel.CancelEventArgs)
         Try
             _playTimer.Stop()
             _hideTimer.Stop()

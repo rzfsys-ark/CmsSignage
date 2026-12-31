@@ -13,7 +13,8 @@ Imports Microsoft.Win32
 Imports CmsSignage.Core
 Imports CmsSignage.Rendering
 
-Class MainWindow
+Partial Public Class MainWindow
+    Inherits Window
 
     Private _settings As DeviceSettings
     Private _hub As HubClient
@@ -55,7 +56,52 @@ Class MainWindow
         End Try
     End Sub
 
+    Private Sub WireEvents()
+        AddHandler btnNavLayouts.Click, AddressOf BtnNavLayouts_Click
+        AddHandler btnNavMedia.Click, AddressOf BtnNavMedia_Click
+        AddHandler btnNavTemplates.Click, AddressOf BtnNavTemplates_Click
+        AddHandler btnNavReceivers.Click, AddressOf BtnNavReceivers_Click
+        AddHandler btnConnect.Click, AddressOf BtnConnect_Click
+        AddHandler btnPublish.Click, AddressOf BtnPublish_Click
+        AddHandler btnRefreshReceivers.Click, AddressOf BtnRefreshReceivers_Click
+        AddHandler btnPreview.Click, AddressOf BtnPreview_Click
+        AddHandler lstLayouts.SelectionChanged, AddressOf LstLayouts_SelectionChanged
+        AddHandler btnNewLayout.Click, AddressOf BtnNewLayout_Click
+        AddHandler btnDuplicateLayout.Click, AddressOf BtnDuplicateLayout_Click
+        AddHandler btnDeleteLayout.Click, AddressOf BtnDeleteLayout_Click
+        AddHandler txtLayoutName.TextChanged, AddressOf TxtLayoutName_TextChanged
+        AddHandler txtLayoutName.LostFocus, AddressOf TxtLayoutName_LostFocus
+        AddHandler txtDuration.LostFocus, AddressOf TxtDuration_LostFocus
+        AddHandler cmbCanvas.SelectionChanged, AddressOf CmbCanvas_SelectionChanged
+        AddHandler txtLayoutBg.LostFocus, AddressOf TxtLayoutBg_LostFocus
+        AddHandler sldX.ValueChanged, AddressOf PositionSliderChanged
+        AddHandler sldY.ValueChanged, AddressOf PositionSliderChanged
+        AddHandler sldW.ValueChanged, AddressOf PositionSliderChanged
+        AddHandler sldH.ValueChanged, AddressOf PositionSliderChanged
+        AddHandler sldFont.ValueChanged, AddressOf SldFont_ValueChanged
+        AddHandler sldOpacity.ValueChanged, AddressOf SldOpacity_ValueChanged
+        AddHandler sldRadius.ValueChanged, AddressOf SldRadius_ValueChanged
+        AddHandler txtZoneContent.LostFocus, AddressOf TxtZoneContent_LostFocus
+        AddHandler txtTextColor.LostFocus, AddressOf TxtTextColor_LostFocus
+        AddHandler txtBgColor.LostFocus, AddressOf TxtBgColor_LostFocus
+        AddHandler cmbAlign.SelectionChanged, AddressOf CmbAlign_SelectionChanged
+        AddHandler cmbWeight.SelectionChanged, AddressOf CmbWeight_SelectionChanged
+        AddHandler cmbFit.SelectionChanged, AddressOf CmbFit_SelectionChanged
+        AddHandler cmbMedia.SelectionChanged, AddressOf CmbMedia_SelectionChanged
+        AddHandler btnDuplicateZone.Click, AddressOf BtnDuplicateZone_Click
+        AddHandler btnDeleteZone.Click, AddressOf BtnDeleteZone_Click
+        AddHandler btnBringFront.Click, AddressOf BtnBringFront_Click
+        AddHandler btnSendBack.Click, AddressOf BtnSendBack_Click
+        AddHandler btnUploadMedia.Click, AddressOf BtnUploadMedia_Click
+        AddHandler btnAssignMedia.Click, AddressOf BtnAssignMedia_Click
+        AddHandler lstMedia.MouseDoubleClick, AddressOf LstMedia_MouseDoubleClick
+        AddHandler btnDeleteMedia.Click, AddressOf BtnDeleteMedia_Click
+        AddHandler btnApplyTemplate.Click, AddressOf BtnApplyTemplate_Click
+        AddHandler Me.Closing, AddressOf MainWindow_Closing
+    End Sub
+
     Private Sub Setup()
+        WireEvents()
         _settings = LocalStore.EnsureSettings()
         txtHubIp.Text = _settings.HubUrl
 
@@ -225,26 +271,26 @@ Class MainWindow
         Return Brushes.SlateGray
     End Function
 
-    Private Sub BtnNavLayouts_Click(sender As Object, e As RoutedEventArgs) Handles btnNavLayouts.Click
+    Private Sub BtnNavLayouts_Click(sender As Object, e As RoutedEventArgs)
         SetNav("layouts")
     End Sub
 
-    Private Sub BtnNavMedia_Click(sender As Object, e As RoutedEventArgs) Handles btnNavMedia.Click
+    Private Sub BtnNavMedia_Click(sender As Object, e As RoutedEventArgs)
         SetNav("media")
     End Sub
 
-    Private Sub BtnNavTemplates_Click(sender As Object, e As RoutedEventArgs) Handles btnNavTemplates.Click
+    Private Sub BtnNavTemplates_Click(sender As Object, e As RoutedEventArgs)
         SetNav("templates")
     End Sub
 
-    Private Async Sub BtnNavReceivers_Click(sender As Object, e As RoutedEventArgs) Handles btnNavReceivers.Click
+    Private Async Sub BtnNavReceivers_Click(sender As Object, e As RoutedEventArgs)
         SetNav("receivers")
         Await RefreshReceiversAsync()
     End Sub
 
     ' ---------------- Hub connection / publish ----------------
 
-    Private Async Sub BtnConnect_Click(sender As Object, e As RoutedEventArgs) Handles btnConnect.Click
+    Private Async Sub BtnConnect_Click(sender As Object, e As RoutedEventArgs)
         Await ConnectHubAsync()
     End Sub
 
@@ -296,7 +342,7 @@ Class MainWindow
         End If
     End Function
 
-    Private Async Sub BtnPublish_Click(sender As Object, e As RoutedEventArgs) Handles btnPublish.Click
+    Private Async Sub BtnPublish_Click(sender As Object, e As RoutedEventArgs)
         Dim lay = CurrentLayout()
         If lay Is Nothing OrElse _layouts.Count = 0 Then
             SetStatus("Nothing to publish — create a layout first.")
@@ -377,11 +423,11 @@ Class MainWindow
         End Try
     End Function
 
-    Private Async Sub BtnRefreshReceivers_Click(sender As Object, e As RoutedEventArgs) Handles btnRefreshReceivers.Click
+    Private Async Sub BtnRefreshReceivers_Click(sender As Object, e As RoutedEventArgs)
         Await RefreshReceiversAsync()
     End Sub
 
-    Private Sub BtnPreview_Click(sender As Object, e As RoutedEventArgs) Handles btnPreview.Click
+    Private Sub BtnPreview_Click(sender As Object, e As RoutedEventArgs)
         Dim lay = CurrentLayout()
         If lay Is Nothing Then
             SetStatus("Nothing to preview — create a layout first.")
@@ -416,7 +462,7 @@ Class MainWindow
         End If
     End Sub
 
-    Private Sub LstLayouts_SelectionChanged(sender As Object, e As SelectionChangedEventArgs) Handles lstLayouts.SelectionChanged
+    Private Sub LstLayouts_SelectionChanged(sender As Object, e As SelectionChangedEventArgs)
         Dim idx = lstLayouts.SelectedIndex
         If idx < 0 OrElse idx >= _layouts.Count Then Return
         If idx = _selectedLayoutIndex AndAlso SelectedZone() IsNot Nothing Then Return
@@ -426,7 +472,7 @@ Class MainWindow
         UpdateProperties()
     End Sub
 
-    Private Sub BtnNewLayout_Click(sender As Object, e As RoutedEventArgs) Handles btnNewLayout.Click
+    Private Sub BtnNewLayout_Click(sender As Object, e As RoutedEventArgs)
         Dim lay = ModelFactory.NewLayout("Layout " & (_layouts.Count + 1).ToString())
         lay.Zones.Add(ModelFactory.NewZone("text"))
         _layouts.Add(lay)
@@ -437,7 +483,7 @@ Class MainWindow
         SetStatus("New layout created. It plays in the playlist in list order.")
     End Sub
 
-    Private Sub BtnDuplicateLayout_Click(sender As Object, e As RoutedEventArgs) Handles btnDuplicateLayout.Click
+    Private Sub BtnDuplicateLayout_Click(sender As Object, e As RoutedEventArgs)
         Dim lay = CurrentLayout()
         If lay Is Nothing Then Return
         Dim clone = JsonUtil.DeepClone(Of Layout)(lay)
@@ -452,7 +498,7 @@ Class MainWindow
         SetStatus("Layout duplicated.")
     End Sub
 
-    Private Sub BtnDeleteLayout_Click(sender As Object, e As RoutedEventArgs) Handles btnDeleteLayout.Click
+    Private Sub BtnDeleteLayout_Click(sender As Object, e As RoutedEventArgs)
         Dim lay = CurrentLayout()
         If lay Is Nothing Then Return
         If _layouts.Count <= 1 Then
@@ -470,18 +516,18 @@ Class MainWindow
 
     ' Layout toolbar (name / duration / canvas / background, bound in RefreshDesigner)
 
-    Private Sub TxtLayoutName_TextChanged(sender As Object, e As TextChangedEventArgs) Handles txtLayoutName.TextChanged
+    Private Sub TxtLayoutName_TextChanged(sender As Object, e As TextChangedEventArgs)
         Dim lay = CurrentLayout()
         If lay Is Nothing Then Return
         lay.Name = txtLayoutName.Text
         SaveDraft()
     End Sub
 
-    Private Sub TxtLayoutName_LostFocus(sender As Object, e As RoutedEventArgs) Handles txtLayoutName.LostFocus
+    Private Sub TxtLayoutName_LostFocus(sender As Object, e As RoutedEventArgs)
         RefreshLayoutList(_selectedLayoutIndex)
     End Sub
 
-    Private Sub TxtDuration_LostFocus(sender As Object, e As RoutedEventArgs) Handles txtDuration.LostFocus
+    Private Sub TxtDuration_LostFocus(sender As Object, e As RoutedEventArgs)
         Dim lay = CurrentLayout()
         If lay Is Nothing Then Return
         Dim value As Double
@@ -492,7 +538,7 @@ Class MainWindow
         SaveDraft()
     End Sub
 
-    Private Sub CmbCanvas_SelectionChanged(sender As Object, e As SelectionChangedEventArgs) Handles cmbCanvas.SelectionChanged
+    Private Sub CmbCanvas_SelectionChanged(sender As Object, e As SelectionChangedEventArgs)
         If _syncing Then Return
         Dim lay = CurrentLayout()
         If lay Is Nothing Then Return
@@ -509,7 +555,7 @@ Class MainWindow
         End If
     End Sub
 
-    Private Sub TxtLayoutBg_LostFocus(sender As Object, e As RoutedEventArgs) Handles txtLayoutBg.LostFocus
+    Private Sub TxtLayoutBg_LostFocus(sender As Object, e As RoutedEventArgs)
         ApplyLayoutBackground(txtLayoutBg.Text)
     End Sub
 
@@ -954,7 +1000,7 @@ Class MainWindow
         End Select
     End Function
 
-    Private Sub PositionSliderChanged(sender As Object, e As RoutedPropertyChangedEventArgs(Of Double)) Handles sldX.ValueChanged, sldY.ValueChanged, sldW.ValueChanged, sldH.ValueChanged
+    Private Sub PositionSliderChanged(sender As Object, e As RoutedPropertyChangedEventArgs(Of Double))
         If _syncing Then Return
         Dim zone = SelectedZone()
         If zone Is Nothing Then Return
@@ -969,7 +1015,7 @@ Class MainWindow
         MoveZoneElement(zone)
     End Sub
 
-    Private Sub SldFont_ValueChanged(sender As Object, e As RoutedPropertyChangedEventArgs(Of Double)) Handles sldFont.ValueChanged
+    Private Sub SldFont_ValueChanged(sender As Object, e As RoutedPropertyChangedEventArgs(Of Double))
         If _syncing Then Return
         Dim zone = SelectedZone()
         If zone Is Nothing Then Return
@@ -979,7 +1025,7 @@ Class MainWindow
         SaveDraft()
     End Sub
 
-    Private Sub SldOpacity_ValueChanged(sender As Object, e As RoutedPropertyChangedEventArgs(Of Double)) Handles sldOpacity.ValueChanged
+    Private Sub SldOpacity_ValueChanged(sender As Object, e As RoutedPropertyChangedEventArgs(Of Double))
         If _syncing Then Return
         Dim zone = SelectedZone()
         If zone Is Nothing Then Return
@@ -989,7 +1035,7 @@ Class MainWindow
         SaveDraft()
     End Sub
 
-    Private Sub SldRadius_ValueChanged(sender As Object, e As RoutedPropertyChangedEventArgs(Of Double)) Handles sldRadius.ValueChanged
+    Private Sub SldRadius_ValueChanged(sender As Object, e As RoutedPropertyChangedEventArgs(Of Double))
         If _syncing Then Return
         Dim zone = SelectedZone()
         If zone Is Nothing Then Return
@@ -1018,7 +1064,7 @@ Class MainWindow
         End If
     End Sub
 
-    Private Sub TxtZoneContent_LostFocus(sender As Object, e As RoutedEventArgs) Handles txtZoneContent.LostFocus
+    Private Sub TxtZoneContent_LostFocus(sender As Object, e As RoutedEventArgs)
         Dim zone = SelectedZone()
         If zone Is Nothing Then Return
         zone.Content = txtZoneContent.Text
@@ -1026,11 +1072,11 @@ Class MainWindow
         SaveDraft()
     End Sub
 
-    Private Sub TxtTextColor_LostFocus(sender As Object, e As RoutedEventArgs) Handles txtTextColor.LostFocus
+    Private Sub TxtTextColor_LostFocus(sender As Object, e As RoutedEventArgs)
         ApplyZoneColor("text", txtTextColor.Text)
     End Sub
 
-    Private Sub TxtBgColor_LostFocus(sender As Object, e As RoutedEventArgs) Handles txtBgColor.LostFocus
+    Private Sub TxtBgColor_LostFocus(sender As Object, e As RoutedEventArgs)
         ApplyZoneColor("bg", txtBgColor.Text)
     End Sub
 
@@ -1062,7 +1108,7 @@ Class MainWindow
         SaveDraft()
     End Sub
 
-    Private Sub CmbAlign_SelectionChanged(sender As Object, e As SelectionChangedEventArgs) Handles cmbAlign.SelectionChanged
+    Private Sub CmbAlign_SelectionChanged(sender As Object, e As SelectionChangedEventArgs)
         If _syncing Then Return
         Dim zone = SelectedZone()
         If zone Is Nothing Then Return
@@ -1071,7 +1117,7 @@ Class MainWindow
         SaveDraft()
     End Sub
 
-    Private Sub CmbWeight_SelectionChanged(sender As Object, e As SelectionChangedEventArgs) Handles cmbWeight.SelectionChanged
+    Private Sub CmbWeight_SelectionChanged(sender As Object, e As SelectionChangedEventArgs)
         If _syncing Then Return
         Dim zone = SelectedZone()
         If zone Is Nothing Then Return
@@ -1080,7 +1126,7 @@ Class MainWindow
         SaveDraft()
     End Sub
 
-    Private Sub CmbFit_SelectionChanged(sender As Object, e As SelectionChangedEventArgs) Handles cmbFit.SelectionChanged
+    Private Sub CmbFit_SelectionChanged(sender As Object, e As SelectionChangedEventArgs)
         If _syncing Then Return
         Dim zone = SelectedZone()
         If zone Is Nothing Then Return
@@ -1088,7 +1134,7 @@ Class MainWindow
         SaveDraft()
     End Sub
 
-    Private Sub CmbMedia_SelectionChanged(sender As Object, e As SelectionChangedEventArgs) Handles cmbMedia.SelectionChanged
+    Private Sub CmbMedia_SelectionChanged(sender As Object, e As SelectionChangedEventArgs)
         If _syncing Then Return
         Dim zone = SelectedZone()
         If zone Is Nothing Then Return
@@ -1106,7 +1152,7 @@ Class MainWindow
         SaveDraft()
     End Sub
 
-    Private Sub BtnDuplicateZone_Click(sender As Object, e As RoutedEventArgs) Handles btnDuplicateZone.Click
+    Private Sub BtnDuplicateZone_Click(sender As Object, e As RoutedEventArgs)
         Dim lay = CurrentLayout()
         Dim zone = SelectedZone()
         If lay Is Nothing OrElse zone Is Nothing Then Return
@@ -1121,7 +1167,7 @@ Class MainWindow
         SaveDraft()
     End Sub
 
-    Private Sub BtnDeleteZone_Click(sender As Object, e As RoutedEventArgs) Handles btnDeleteZone.Click
+    Private Sub BtnDeleteZone_Click(sender As Object, e As RoutedEventArgs)
         Dim lay = CurrentLayout()
         Dim zone = SelectedZone()
         If lay Is Nothing OrElse zone Is Nothing Then Return
@@ -1132,11 +1178,11 @@ Class MainWindow
         SetStatus("Zone deleted.")
     End Sub
 
-    Private Sub BtnBringFront_Click(sender As Object, e As RoutedEventArgs) Handles btnBringFront.Click
+    Private Sub BtnBringFront_Click(sender As Object, e As RoutedEventArgs)
         MoveZoneLayer(1)
     End Sub
 
-    Private Sub BtnSendBack_Click(sender As Object, e As RoutedEventArgs) Handles btnSendBack.Click
+    Private Sub BtnSendBack_Click(sender As Object, e As RoutedEventArgs)
         MoveZoneLayer(-1)
     End Sub
 
@@ -1230,7 +1276,7 @@ Class MainWindow
         End Try
     End Sub
 
-    Private Sub BtnUploadMedia_Click(sender As Object, e As RoutedEventArgs) Handles btnUploadMedia.Click
+    Private Sub BtnUploadMedia_Click(sender As Object, e As RoutedEventArgs)
         Dim dlg As New OpenFileDialog()
         dlg.Title = "Upload media to CmsSignage"
         dlg.Filter = "Images & videos|*.jpg;*.jpeg;*.png;*.gif;*.webp;*.bmp;*.mp4;*.mov;*.webm;*.wmv|All files|*.*"
@@ -1267,7 +1313,7 @@ Class MainWindow
         SetStatus("Assigned '" & media.Name & "' to the selected zone. Press Publish to send it to the displays.")
     End Sub
 
-    Private Sub BtnAssignMedia_Click(sender As Object, e As RoutedEventArgs) Handles btnAssignMedia.Click
+    Private Sub BtnAssignMedia_Click(sender As Object, e As RoutedEventArgs)
         Dim media = SelectedMedia()
         If media Is Nothing Then
             SetStatus("Select a media item first.")
@@ -1276,13 +1322,13 @@ Class MainWindow
         AssignMediaToSelectedZone(media)
     End Sub
 
-    Private Sub LstMedia_MouseDoubleClick(sender As Object, e As MouseButtonEventArgs) Handles lstMedia.MouseDoubleClick
+    Private Sub LstMedia_MouseDoubleClick(sender As Object, e As MouseButtonEventArgs)
         Dim media = SelectedMedia()
         If media Is Nothing Then Return
         AssignMediaToSelectedZone(media)
     End Sub
 
-    Private Sub BtnDeleteMedia_Click(sender As Object, e As RoutedEventArgs) Handles btnDeleteMedia.Click
+    Private Sub BtnDeleteMedia_Click(sender As Object, e As RoutedEventArgs)
         Dim media = SelectedMedia()
         If media Is Nothing Then Return
         If Not Confirm("Delete media '" & media.Name & "' from the library") Then Return
@@ -1309,7 +1355,7 @@ Class MainWindow
         If _templates.Count > 0 Then lstTemplates.SelectedIndex = 0
     End Sub
 
-    Private Sub BtnApplyTemplate_Click(sender As Object, e As RoutedEventArgs) Handles btnApplyTemplate.Click
+    Private Sub BtnApplyTemplate_Click(sender As Object, e As RoutedEventArgs)
         Dim lay = CurrentLayout()
         Dim template = TryCast(lstTemplates.SelectedItem, TemplateItem)
         If lay Is Nothing OrElse template Is Nothing Then Return
@@ -1327,7 +1373,7 @@ Class MainWindow
 
     ' ---------------- Window ----------------
 
-    Private Sub MainWindow_Closing(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles Me.Closing
+    Private Sub MainWindow_Closing(sender As Object, e As System.ComponentModel.CancelEventArgs)
         SaveDraft()
         If _pollTimer IsNot Nothing Then _pollTimer.Stop()
     End Sub

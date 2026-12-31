@@ -148,7 +148,8 @@
     var u = lsGet(LS.hubUrl, '');
     if (u) return u.replace(/\/$/, '');
     // If served by the hub itself, use same origin
-    if (location.port === '8080' || location.hostname === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(location.hostname)) {
+    if (location.port === '8080' || location.hostname === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(location.hostname) ||
+        (location.protocol.indexOf('http') === 0 && /\/(sender|receiver)(\/|$)/.test(location.pathname))) {
       return location.origin;
     }
     return '';

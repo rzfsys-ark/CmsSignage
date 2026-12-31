@@ -34,6 +34,10 @@ Compatible with **Windows** (browser / PWA / Electron kiosk) and **Android** (br
 
 ## Quick start
 
+**Windows (easiest):** install [Node.js](https://nodejs.org) (LTS), then double-click **`start-cmssignage.bat`** in this folder. Keep that black window open, then open `http://localhost:8080/` in your browser.
+
+Or use the command line:
+
 ```bash
 cd server
 node server.js

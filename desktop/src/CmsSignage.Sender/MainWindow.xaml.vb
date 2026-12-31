@@ -1342,4 +1342,3 @@ Public Class MediaChoice
         Return Label
     End Function
 End Class
-s

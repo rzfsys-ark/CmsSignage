@@ -4,7 +4,14 @@
         Title="CmsSignage Receiver"
         Width="1280" Height="720"
         WindowStyle="None" WindowState="Maximized" ResizeMode="NoResize"
-        Background="Black" Foreground="White">
+        Background="Black" Foreground="White" FontFamily="Segoe UI">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
 
     <Grid Background="Black">
 

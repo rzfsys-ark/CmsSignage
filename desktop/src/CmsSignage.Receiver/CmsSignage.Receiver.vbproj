@@ -20,4 +20,14 @@
     <ProjectReference Include="..\CmsSignage.Rendering\CmsSignage.Rendering.vbproj" />
   </ItemGroup>
 
+  <!-- VB SDK-style projects only auto-recognize Application.xaml as the
+       ApplicationDefinition. Declare App.xaml explicitly so it generates
+       proper application code (Main + InitializeComponent); otherwise it
+       is compiled as a Page and the build fails with BC30149 in the
+       generated App.g.vb. See dotnet/core issue 2080. -->
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+    <Page Remove="App.xaml" />
+  </ItemGroup>
+
 </Project>
